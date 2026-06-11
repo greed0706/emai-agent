@@ -1,4 +1,13 @@
+import os
 import streamlit as st
+
+# Bac cau: copy key tu Streamlit Secrets sang bien moi truong
+# TRUOC khi import agent (vi agent.py tao Anthropic() luc import).
+try:
+    os.environ["ANTHROPIC_API_KEY"] = st.secrets["ANTHROPIC_API_KEY"]
+except Exception:
+    pass
+
 from agent import run_agent
 
 st.title("Trợ Lý Email AI")
